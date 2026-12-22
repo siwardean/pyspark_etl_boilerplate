@@ -115,6 +115,7 @@ flowchart LR
 | `02` | `02_etl_exercise` | Build the analytics table — 4 TODOs to complete | Yes |
 | `03` | `03_etl_solution` | Full solution with design notes | Instructor only |
 | `04` | `04_dataframe_api_exercise` | Rewrite a SQL job with the DataFrame API — 4 TODOs | Yes |
+| `04` | `04_dataframe_api_solution` | DataFrame API solution with design notes and answers to the questions | Instructor only |
 | `05` | `05_job_stream_exercise` | Turn batch logic into a streaming job — 2 TODOs | Yes |
 | `06` | `06_job_stream_solution` | Streaming solution with answers to the questions | Instructor only |
 | `07` | `07_mlflow_exercise` | Operate a pipeline with MLflow: failures, empty runs, backfill — 5 TODOs | Yes |
