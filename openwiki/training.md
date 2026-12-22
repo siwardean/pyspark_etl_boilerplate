@@ -19,9 +19,12 @@ DreamAirlines, stored as CSV in `data/dreamAirlines_DW/`. The detailed guide is
 | `00` | setup | load the 14 CSV files into Delta tables |
 | `01` | data exploration | profile the data: no exercise |
 | `02` / `03` | ETL exercise and solution | build an analytics table step by step |
-| `04` | DataFrame API exercise | rewrite a SQL `JobBatch` with the DataFrame API: 4 TODOs |
+| `04` | DataFrame API exercise and solution | rewrite a SQL `JobBatch` with the DataFrame API: 4 TODOs |
 | `05` / `06` | streaming exercise and solution | write a `JobStream` with a checkpoint: 2 TODOs |
 | `07` / `08` | MLflow exercise and solution | find failed and empty runs, read logs, backfill: 5 TODOs |
+
+The `04` exercise and its solution share the number (`04_dataframe_api_exercise`,
+`04_dataframe_api_solution`), so the later notebooks keep theirs.
 
 Notebooks `04`, `05` and `07` use the framework classes, so what trainees
 practise maps directly to `jobs/`. Every TODO is followed by a check that tells
