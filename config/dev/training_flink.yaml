@@ -1,0 +1,23 @@
+# Used by the optional Flink exercise, run locally from the repository root:
+#   uv sync --extra flink
+#   uv run python training/flink/agency_revenue_flink_exercise.py
+
+job:
+  name: AgencyRevenueFlinkJob
+  env: dev
+  source_path: "{bucket}/booking_events"      # landing directory: every file in it is read
+
+storage:
+  bucket: data
+
+# Passed as-is to the Flink TableEnvironment.
+flink:
+  pipeline.name: AgencyRevenueFlinkJob
+  parallelism.default: 1
+
+mlflow:
+  enabled: true
+  experiment: dreamairlines_agency_revenue_flink
+
+logging:
+  level: INFO

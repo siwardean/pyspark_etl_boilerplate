@@ -245,7 +245,7 @@ pyspark_etl_boilerplate/
 ├── scripts/                    # CI helpers (documentation check)
 ├── .github/workflows/          # ci.yml (pull requests), release.yml (main)
 ├── data/                       # Sample data used by the examples and the training
-└── training/                   # Databricks notebooks and slides (see training/README.md)
+└── training/                   # Databricks notebooks, slides, optional Flink exercise (see training/README.md)
 ```
 
 `etl/etl_interface.py` keeps the old `ETLInterface` name as a deprecated alias

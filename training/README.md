@@ -187,8 +187,35 @@ waves; the second run only reads the new ones, because the checkpoint remembers
 what was already processed. MLflow shows how many rows each run actually read.
 
 Flink is supported by the framework (`FlinkSessionMixin`,
-`jobs/examples/booking_flink_job.py`) but is not part of the notebooks, because
-Databricks does not run Flink.
+`jobs/examples/booking_stream_job.py`) but is not part of the notebooks, because
+Databricks does not run Flink. It has its own optional exercise, below.
+
+---
+
+## Optional — the streaming job on Flink
+
+For trainees who have time and want to see a second engine. The training stays
+on PySpark and Databricks: this exercise is not in the agenda and nothing
+depends on it.
+
+`training/flink/agency_revenue_flink_exercise.py` is the job of notebook `05`
+written for Flink: same `source()`, `transform()`, `sink()`, with
+`FlinkSessionMixin` instead of `SparkSessionMixin`. There are 2 TODOs, in Flink
+SQL, and a ✓ / ✗ check against totals computed from the CSV files.
+
+It is a plain Python script, run on your own machine from the repository root.
+It needs Java 17 or 21:
+
+```bash
+uv sync --extra flink
+uv run python training/flink/agency_revenue_flink_exercise.py
+```
+
+What it shows that the Spark notebook does not: Flink emits the result as a
+**changelog** (`+I`, `-U`, `+U`), one change per event, where Spark's
+`complete` mode rewrote the whole table. The four questions at the top of the
+script build on that. `agency_revenue_flink_solution.py` has the completed job
+and the answers (instructor only).
 
 ---
 
@@ -212,6 +239,7 @@ The notebooks read their settings from YAML files in `config/dev/`:
 | `04` | `training_daily_revenue.yaml` |
 | `05`, `06` | `training_stream.yaml` |
 | `07`, `08` | `training_mlflow.yaml` |
+| Flink exercise (optional) | `training_flink.yaml` |
 
 The notebooks locate the repository from their own workspace path, so there is
 nothing to adjust. MLflow runs go to one experiment per trainee, under
