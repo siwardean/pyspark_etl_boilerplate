@@ -265,5 +265,8 @@ display(runs[["start_time", "status", "tags.mode", "tags.engine",
 # MAGIC | Engine | `SparkSessionMixin` | `SparkSessionMixin` — or `FlinkSessionMixin` outside Databricks |
 # MAGIC
 # MAGIC The repository also contains the same idea on Apache Flink
-# MAGIC (`jobs/examples/booking_flink_job.py`). It is not part of this training because
+# MAGIC (`jobs/examples/booking_stream_job.py`). It is not part of this training because
 # MAGIC Databricks does not run Flink, but the job has the same three methods.
+# MAGIC
+# MAGIC **Optional, if you have time:** `training/flink/agency_revenue_flink_exercise.py`
+# MAGIC is this notebook's job on Flink, to run on your own machine (2 TODOs).

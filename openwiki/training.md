@@ -30,6 +30,26 @@ Notebooks `04`, `05` and `07` use the framework classes, so what trainees
 practise maps directly to `jobs/`. Every TODO is followed by a check that tells
 the trainee whether it is done.
 
+## Optional Flink exercise
+
+`training/flink/` holds one extra exercise for trainees who have time: the
+streaming job of notebook `05` on Flink (`agency_revenue_flink_exercise.py`,
+2 TODOs, with its solution next to it). It is not in the agenda and nothing
+depends on it.
+
+It is a Python script, not a notebook, because Databricks does not run Flink.
+It runs locally from the repository root and reads
+`config/dev/training_flink.yaml`:
+
+```bash
+uv sync --extra flink
+uv run python training/flink/agency_revenue_flink_exercise.py
+```
+
+The job collects its result as a changelog, prints the first changes and
+checks the final table against totals computed from the CSV files. Both
+scripts are run by the Flink tests.
+
 ## Two-hour session
 
 | Time | Topic | Material |
@@ -47,4 +67,5 @@ the trainee whether it is done.
   their settings from `config/dev/training_*.yaml`.
 - MLflow runs go to one experiment per trainee, under `/Users/<user>/`.
 - The framework needs pydantic 2 on the cluster.
-- Flink is not part of the notebooks, because Databricks does not run it.
+- Flink is not part of the notebooks, because Databricks does not run it. The
+  optional Flink exercise runs locally and needs Java 17 or 21.
